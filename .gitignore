@@ -18,3 +18,6 @@ data/my_house.json
 Thumbs.db
 .vscode/
 .idea/
+
+.vercel
+.env*
