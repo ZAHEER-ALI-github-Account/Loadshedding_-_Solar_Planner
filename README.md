@@ -1,5 +1,9 @@
 # ⚡ PowerPlan — Smart Load-Shedding & Solar Planner
 
+[![Live on Vercel](https://img.shields.io/badge/Live%20on-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://powerplan-two.vercel.app)
+
+**🌐 Live Demo: [powerplan-two.vercel.app](https://powerplan-two.vercel.app)**
+
 > *"It turns your load-shedding schedule, battery and appliances into a smart 24-hour power plan, and warns you before the battery dies."*
 
 PowerPlan plans which home appliances should run during load-shedding so that the
@@ -28,7 +32,10 @@ by hand as our own Python class. No `deque`, `heapq`, `queue.Queue` or `bisect`.
 
 ## Install & run
 
-Needs **Python 3.10+**. Everything works offline: Chart.js and the Poppins font are stored in `static/`.
+Don't want to install anything? **Just open the live demo: [powerplan-two.vercel.app](https://powerplan-two.vercel.app)**
+(each visitor gets their own copy of the demo house).
+
+To run it on your own computer you need **Python 3.10+**. Everything works offline: Chart.js and the Poppins font are stored in `static/`.
 
 ```powershell
 # Windows (PowerShell)
