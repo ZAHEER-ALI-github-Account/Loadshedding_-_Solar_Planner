@@ -1,0 +1,87 @@
+==============================================================
+  PowerPlan - Smart Load-Shedding & Solar Planner
+  HOW TO RUN
+==============================================================
+
+NO TIME? Open the live demo in any browser (nothing to install):
+    https://powerplan-two.vercel.app
+
+
+--------------------------------------------------------------
+WHAT YOU NEED
+--------------------------------------------------------------
+  * Windows 10 or 11 (macOS / Linux also work, see below)
+  * Python 3.10 or newer   ->  https://www.python.org/downloads/
+      When installing, TICK the box "Add Python to PATH".
+  * Internet the FIRST time only (to download Flask, about 1 minute).
+
+
+--------------------------------------------------------------
+HOW TO START IT (Windows)
+--------------------------------------------------------------
+  1. Unzip the project folder (right-click the ZIP -> "Extract All").
+     Do not run it from inside the ZIP.
+  2. Open the extracted folder.
+  3. Double-click  run.bat
+
+  The first time, a black window appears and:
+    - checks Python,
+    - makes a private Python folder called ".venv",
+    - downloads and installs Flask,
+    - starts the app.
+  After a few seconds your web browser opens PowerPlan by itself
+  at  http://127.0.0.1:5000
+
+  Next times it starts in about 2 seconds (nothing is installed again).
+
+  If the browser does not open, open it yourself and type the
+  address shown in the black window (usually http://127.0.0.1:5000).
+
+
+--------------------------------------------------------------
+HOW TO STOP IT
+--------------------------------------------------------------
+  Close the black window (or press Ctrl + C in it).
+  Closing only the browser tab does NOT stop the app.
+
+
+--------------------------------------------------------------
+macOS / Linux
+--------------------------------------------------------------
+  Open a Terminal in the project folder and type:
+      bash run.sh
+
+
+--------------------------------------------------------------
+COMMON PROBLEMS AND FIXES
+--------------------------------------------------------------
+  1) "Python 3.10 or newer was NOT found"  (or the Microsoft Store opens)
+     -> Install Python from https://www.python.org/downloads/
+        and TICK "Add Python to PATH" on the first screen.
+        Then double-click run.bat again.
+        (If it still fails: restart the PC once after installing.)
+
+  2) "Installing the packages FAILED"
+     -> The first run needs internet to download Flask.
+        Connect to the internet and double-click run.bat again.
+        If it keeps failing, delete the ".venv" folder and try again.
+
+  3) The window opens and closes at once, or strange "file not found"
+     errors appear
+     -> You are probably running it from inside the ZIP.
+        Right-click the ZIP -> "Extract All", then run run.bat from
+        the extracted folder.
+     -> If Windows shows "Windows protected your PC", click
+        "More info" -> "Run anyway". (run.bat is a plain text file;
+        you can open it in Notepad to see exactly what it does.)
+
+  Note: if port 5000 is busy, PowerPlan uses 5001, 5002, ... instead.
+  The black window always shows the right address.
+
+
+--------------------------------------------------------------
+OPTIONAL: run the tests
+--------------------------------------------------------------
+  In the project folder:
+      .venv\Scripts\python.exe -m pytest        (Windows)
+      .venv/bin/python -m pytest                (macOS / Linux)

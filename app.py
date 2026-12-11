@@ -728,5 +728,40 @@ def server_error(_error):
                            message="Something went wrong. Your data is safe — try going back."), 500
 
 
+def _free_port(first=5000, tries=20):
+    """First port from `first` that nothing is using (5000 is often taken, e.g. by AirPlay on macOS)."""
+    import socket
+    for port in range(first, first + tries):
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+            probe.settimeout(0.3)
+            if probe.connect_ex(("127.0.0.1", port)) == 0:
+                continue                      # something is already listening here
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as test:
+            try:
+                test.bind(("127.0.0.1", port))
+            except OSError:
+                continue
+        return port
+    return first
+
+
+def run_for_launcher():
+    """Used by run.bat / run.sh: no debug reloader, free port, and open the browser once."""
+    port = _free_port()
+    url = "http://127.0.0.1:%d" % port
+    print("")
+    print("  PowerPlan is running at  %s" % url)
+    print("  Keep this window open while you use the app. Close it (or press Ctrl+C) to stop.")
+    print("")
+    if os.environ.get("POWERPLAN_NO_BROWSER") != "1":
+        import threading
+        import webbrowser
+        threading.Timer(1.5, lambda: webbrowser.open(url)).start()
+    app.run(host="127.0.0.1", port=port, debug=False)
+
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    if os.environ.get("POWERPLAN_LAUNCHER") == "1":
+        run_for_launcher()
+    else:
+        app.run(debug=True)

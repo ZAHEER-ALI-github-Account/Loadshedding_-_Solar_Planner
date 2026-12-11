@@ -4,6 +4,10 @@
 
 **🌐 Live Demo: [powerplan-two.vercel.app](https://powerplan-two.vercel.app)**
 
+**▶ Run it on your own PC:** download the ZIP, extract it, and double-click **`run.bat`** (Windows)
+or run `bash run.sh` (macOS/Linux). It sets everything up and opens the app in your browser.
+Step-by-step help and fixes for common problems: **[HOW_TO_RUN.txt](HOW_TO_RUN.txt)**.
+
 > *"It turns your load-shedding schedule, battery and appliances into a smart 24-hour power plan, and warns you before the battery dies."*
 
 PowerPlan plans which home appliances should run during load-shedding so that the
